@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Course Grade Calculator</title>
+</head>
+<body>
+  <h1>Course Grade Calculator</h1>
+
+  <script>
+    // Input from user
+    const score = parseFloat(prompt("Enter your score (0 - 100):"));
+
+    // Variable to hold the grade
+    let grade;
+
+    // Check score range and assign grade
+    if (score >= 0 && score <= 39) {
+      grade = 0;
+    } 
+    else if (score >= 40 && score <= 51) {
+      grade = 1;
+    } 
+    else if (score >= 52 && score <= 63) {
+      grade = 2;
+    } 
+    else if (score >= 64 && score <= 75) {
+      grade = 3;
+    } 
+    else if (score >= 76 && score <= 87) {
+      grade = 4;
+    } 
+    else if (score >= 88 && score <= 100) {
+      grade = 5;
+    } 
+    else {
+      document.write("<p> Invalid input! Please enter a score between 0 and 100.</p>");
+    }
+
+    // Display result if input is valid
+    if (grade !== undefined) {
+      document.write(`<p>Your score is <strong>${score}</strong>.</p>`);
+      document.write(`<p>Your grade is <strong>${grade}</strong>.</p>`);
+    }
+  </script>
+</body>
+</html>

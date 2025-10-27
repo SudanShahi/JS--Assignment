@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Temperature Converter</title>
+</head>
+<body>
+  <h1>Temperature Converter</h1>
+  <script>
+    
+    const celsius = parseFloat(prompt("Enter temperature in Celsius:"));//prompt
+    const fahrenheit = (celsius * 9/5) + 32;//formulae
+    const kelvin = celsius + 273.15;//formulae
+    document.write("<p>Temperature in Celsius: " + celsius.toFixed(2) + "°C</p>");
+    document.write("<p>Temperature in Fahrenheit: " + fahrenheit.toFixed(2) + "°F</p>");
+    document.write("<p>Temperature in Kelvin: " + kelvin.toFixed(2) + " K</p>");
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sort Array Asc/Desc</title>
+</head>
+<body>
+  <h1>Sort Array Example (Ascending / Descending)</h1>
+  <p>Open the browser console to see results.</p>
+
+  <script>
+    // Enhanced function to sort an array in ascending or descending order
+    function sortArray(numbers, order) {
+      // Copy the array to avoid modifying the original
+      const sorted = [...numbers];
+
+      if (order === "asc") {
+        sorted.sort((a, b) => a - b); // Ascending order
+      } else if (order === "desc") {
+        sorted.sort((a, b) => b - a); // Descending order
+      } else {
+        console.warn("Invalid order parameter! Use 'asc' or 'desc'.");
+      }
+
+      return sorted;
+    }
+
+    // Test arrays
+    const numbers = [15, 20, 18, 10, 9];
+
+    // Test ascending order
+    console.log("Original Array:", numbers);
+    console.log("Ascending:", sortArray(numbers, "asc")); 
+
+    // Test descending order
+    console.log("Descending:", sortArray(numbers, "desc")); 
+
+    // Test with another array
+    const moreNumbers = [10, 7, 3, 12, 5];
+    console.log("Original Array:", moreNumbers);
+    console.log("Ascending:", sortArray(moreNumbers, "asc")); 
+    console.log("Descending:", sortArray(moreNumbers, "desc")); 
+  </script>
+</body>
+</html>

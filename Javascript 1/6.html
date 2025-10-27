@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Multiplication Table Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    table {
+      border-collapse: collapse;
+    }
+    td {
+      border: 1px solid #444;
+      padding: 6px 10px;
+      text-align: center;
+    }
+    th {
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <h1>Multiplication Table Generator</h1>
+
+  <script>
+    // Prompt the user for a positive integer
+    const n = parseInt(prompt("Enter a positive integer:"));
+
+    // Check for valid input
+    if (isNaN(n) || n <= 0) {
+      document.write("<p>Please enter a valid positive integer.</p>");
+    } else {
+      document.write("<h2>Multiplication Table:</h2>");
+      document.write("<table>");
+
+      // Outer loop for rows (1 to n)
+      for (let i = 1; i <= n; i++) {
+        document.write("<tr>"); // Start a new row
+
+        // Inner loop for columns (1 to n)
+        for (let j = 1; j <= n; j++) {
+          const product = i * j;
+          document.write(`<td>${product}</td>`); // Print each product in a table cell
+        }
+
+        document.write("</tr>"); // End the current row
+      }
+
+      document.write("</table>");
+    }
+  </script>
+</body>
+</html>

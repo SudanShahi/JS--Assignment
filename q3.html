@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Even Numbers Extractor</title>
+</head>
+<body>
+  <h1>Even Numbers Extractor</h1>
+  <script>
+    // an empty array to store user-entered numbers
+    const numbers = [];
+
+    //  loop to prompt the user for numbers until they type "done"
+    while (true) {
+      let input = prompt("Enter a number (or 'done' to finish):");
+
+      
+      if (input === null || input.toLowerCase() === "done") {
+        break;
+      }
+
+      // Convert input to a number
+      const num = Number(input);
+
+      // Check if it's a valid number before adding
+      if (!isNaN(num)) {
+        numbers.push(num);
+      } else {
+        alert("Please enter a valid number!");
+      }
+    }
+
+    //  Display the even numbers using a for...of loop
+    document.write("<h3>Even Numbers:</h3>");
+
+    let foundEven = false; // to track if any even numbers are found
+    for (const num of numbers) {
+      if (num % 2 === 0) {
+        document.write(num + "<br>");
+        foundEven = true;
+      }
+    }
+
+    //  If no even numbers were found
+    if (!foundEven) {
+      document.write("No even numbers entered.<br>");
+    }
+
+    //  Display an end message
+    document.write("<h3>End of Program</h3>");
+  </script>
+</body>
+</html>

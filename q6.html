@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movie Rating Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h1, h2 {
+      color: #333;
+    }
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    li {
+      padding: 4px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Movie Rating Tracker</h1>
+
+  <script>
+    // Prompt user for the number of movies
+    const movieCount = parseInt(prompt("How many movies do you want to rate?"));
+
+    if (isNaN(movieCount) || movieCount <= 0) {
+      document.write("<p>Please enter a valid positive number of movies.</p>");
+    } else {
+      const movies = [];
+
+      //  Gather movie details from user
+      for (let i = 1; i <= movieCount; i++) {
+        const title = prompt(`Enter the title of movie #${i}:`);
+        let rating = parseFloat(prompt(`Enter your rating for "${title}" (1 to 5):`));
+
+        // Validate rating
+        while (isNaN(rating) || rating < 1 || rating > 5) {
+          rating = parseFloat(prompt(`Invalid rating! Please enter a rating between 1 and 5 for "${title}":`));
+        }
+
+        //  Store movie as an object literal
+        movies.push({ title: title, rating: rating });
+      }
+
+      // Sort movies by rating (highest to lowest)
+      movies.sort((a, b) => b.rating - a.rating);
+
+      // 5️⃣ Determine highest-rated movie (first element after sorting)
+      const highestRated = movies[0];
+
+      //  Display sorted movies
+      document.write("<h2>Sorted Movies by Rating (Highest to Lowest):</h2>");
+      document.write("<ul>");
+      for (const movie of movies) {
+        document.write(`<li>${movie.title} - Rating: ${movie.rating}</li>`);
+      }
+      document.write("</ul>");
+
+      // 7Display highest-rated movie
+      document.write(`<h2>Highest-Rated Movie:</h2>`);
+      document.write(`<p>${highestRated.title} - Rating: ${highestRated.rating}</p>`);
+    }
+  </script>
+</body>
+</html>

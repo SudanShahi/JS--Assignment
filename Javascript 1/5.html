@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sum of Natural Numbers</title>
+</head>
+<body>
+  <h1>Sum of Natural Numbers</h1>
+
+  <script>
+    // Prompt the user for a positive integer
+    const n = parseInt(prompt("Enter a positive integer:"));
+
+    // Check if input is valid
+    if (isNaN(n) || n <= 0) {
+      document.write("<p> Please enter a valid positive integer.</p>");
+    } else {
+      let sum = 0; // variable to store the running total
+
+      // Use a for loop to add all natural numbers up to n
+      for (let i = 1; i <= n; i++) {
+        sum += i; // short hand for sum = sum + i
+      }
+
+      // Display the result
+      document.write(`<p>The sum of all natural numbers from 1 to ${n} is <strong>${sum}</strong>.</p>`);
+    }
+  </script>
+</body>
+</html>

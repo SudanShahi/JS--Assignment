@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Distance Between Two Points</title>
+</head>
+<body>
+  <h1>Distance Calculator</h1>
+
+  <script>
+    // Prompt user for the first point (e.g., "x1 space y1")
+    const point1 = prompt("Enter coordinates of the first point (x1 y1), separated by a space:");
+    const [x1, y1] = point1.split(" ").map(Number);//The .split(" ") method splits the string wherever it finds a space
+
+    // Prompt user for the second point (e.g., "x2 space y2")
+    const point2 = prompt("Enter coordinates of the second point (x2 y2), separated by a space:");
+    const [x2, y2] = point2.split(" ").map(Number);
+
+    // Calculate the Euclidean distance
+    const distance = Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2);
+
+    // Display results on the web page
+    document.write(`<p>Point 1: (${x1}, ${y1})</p>`);
+    document.write(`<p>Point 2: (${x2}, ${y2})</p>`);
+    document.write(`<p><strong>Distance between points:</strong> ${distance.toFixed(2)}</p>`);
+  </script>
+</body>
+</html>

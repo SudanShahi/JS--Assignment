@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Triangle Type Checker</title>
+</head>
+<body>
+  <h1>Triangle Type Checker</h1>
+
+  <script>
+    
+    const a = parseFloat(prompt("Enter the length of side A:"));//prompt for triangle sides
+    const b = parseFloat(prompt("Enter the length of side B:"));
+    const c = parseFloat(prompt("Enter the length of side C:"));
+
+    // Formulae to form a valid triangle
+    if (a + b > c && a + c > b && b + c > a) {
+
+      // Determine the type of triangle
+      if (a === b && b === c) {
+        document.write("<p>The triangle is <strong>Equilateral</strong> (all sides are equal).</p>");
+      } 
+      else if (a === b || a === c || b === c) {
+        document.write("<p>The triangle is <strong>Isosceles</strong> (two sides are equal).</p>");
+      } 
+      else if (a !== b && b !== c && a !== c) {
+        document.write("<p>The triangle is <strong>Scalene</strong> (no sides are equal).</p>");
+      }
+
+    } else {
+      // Invalid triangle
+      document.write("<p> The sides do not form a valid triangle.</p>");
+    }
+  </script>
+</body>
+</html>
